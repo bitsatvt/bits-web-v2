@@ -1,125 +1,69 @@
-.card {
-    background: #ffffff;
-    border: 1px solid #dce2ef;
-    border-radius: 9px;
-    padding: 20px;
+
+.cardLink {
+    display: block;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    box-shadow: 0 2px 5px rgba(30, 45, 80, 0.025);
+    color: inherit;
+    text-decoration: none;
+    border-radius: 9px;
+    outline-offset: 4px;
 }
 
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+.card {
+    min-width: 0;
 }
 
-.header h3 {
-    color: #20263b;
-    font-size: 16px;
-    font-weight: 650;
-}
-
-.status {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 10px;
-    font-weight: 650;
-    white-space: nowrap;
-}
-
-.shipped {
-    background: #e5f5e9;
-    color: #16803c;
-    border: 1px solid #b8e4c3;
-}
-
-.active {
-    background: #e8edff;
-    color: #2447a5;
-    border: 1px solid #bdccff;
-}
-
-.in-development {
-    background: #fff0df;
-    color: #a34b00;
-    border: 1px solid #ffd0a0;
-}
-
-.description {
-    color: #59658c;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.technologies {
-    color: #8792b5;
-    font-size: 11px;
-}
-
-.progressSection {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-top: 3px;
-}
-
-.progressInfo {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: #687391;
-}
-
-.progressBackground {
+.preview {
+    position: relative;
     width: 100%;
-    height: 7px;
-    background: #e9ecf3;
-    border-radius: 10px;
+    aspect-ratio: 0.66;
     overflow: hidden;
+    border-radius: 9px;
+    background: #a8a6a6;
+    transition: background-color 160ms ease,
+                transform 160ms ease;
 }
 
-.progressFill {
-    height: 100%;
-    background: #5267c8;
-    border-radius: 10px;
-    transition: width 0.3s ease;
+.previewNumber {
+    position: absolute;
+    right: 13px;
+    bottom: 11px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
 }
 
-.footer {
+.cardLink:hover .preview,
+.cardLink:focus-visible .preview {
+    background: #929090;
+    transform: translateY(-3px);
+}
+
+.cardInfo {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 3px;
-    font-size: 11px;
-    color: #8792b5;
+    gap: 8px;
+    padding-top: 10px;
 }
 
-.footer a {
-    color: #4359a8;
+.cardInfo h2 {
+    min-width: 0;
+    color: #222;
+    font-size: 14px;
+    line-height: 1.4;
     font-weight: 600;
 }
 
-.footer a:hover {
-    text-decoration: underline;
+.status {
+    flex: 0 0 auto;
+    color: #777;
+    font-size: 10px;
+    line-height: 1.4;
 }
 
-.pending {
-    color: #9299a9;
-    font-style: italic;
-}
-
-@media (max-width: 500px) {
-    .card {
-        padding: 17px;
-    }
-
-    .header {
-        flex-wrap: wrap;
+@media (max-width: 480px) {
+    .preview {
+        aspect-ratio: 0.82;
     }
 }
